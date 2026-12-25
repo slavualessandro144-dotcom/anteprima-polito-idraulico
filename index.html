@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anteprima Sito Web | Brescia e Provincia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Banner discreto per indicare che è una bozza gratuita (rimovibile quando il cliente acquista) -->
+  <div class="demo-ribbon" id="demoRibbon">
+    <div class="demo-ribbon-inner">
+      <span class="demo-pill">Anteprima Gratuita</span>
+      <span>Bozza dimostrativa realizzata su misura per <strong id="ribbonNome">la tua attività</strong>.</span>
+      <a href="#contatti">Contatta i riferimenti qui sotto</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <div class="brand-mark" id="brandIcon" aria-hidden="true"></div>
+        <div class="brand-text">
+          <strong id="headerNome">Nome Azienda</strong>
+          <span id="headerCategoria">Servizi Tecnici — Brescia</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="#servizi">Servizi</a>
+        <a href="#perche">Perché sceglierci</a>
+        <a href="#faq">Domande frequenti</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+
+      <a id="headerCallBtn" href="tel:" class="btn btn-primary btn-sm">
+        <span>Chiama ora</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span id="heroZona">Operativi a Brescia e provincia</span>
+          </div>
+          <h1 id="heroTitolo">Nome Azienda</h1>
+          <p class="hero-lead" id="heroSlogan">Servizi professionali sul territorio bresciano.</p>
+
+          <div class="hero-actions">
+            <a id="heroCallBtn" href="tel:" class="btn btn-primary">
+              <span>Chiama <span id="heroPhoneText"></span></span>
+            </a>
+            <a id="heroWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="display:none;">
+              <span>Scrivici su WhatsApp</span>
+            </a>
+            <a href="#servizi" class="btn btn-outline-light">Scopri i servizi</a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-item">✓ Interventi rapidi in zona</span>
+            <span class="trust-item">✓ Preventivi chiari e trasparenti</span>
+            <span class="trust-item">✓ Lavori eseguiti a regola d'arte</span>
+          </div>
+        </div>
+
+        <!-- Simulatore richiesta intervento / preventivo -->
+        <aside class="quick-card">
+          <h2>Richiedi un preventivo rapido</h2>
+          <p>Compila in 30 secondi: riceverai risposta diretta senza intermediari.</p>
+          <form id="quoteForm">
+            <div class="form-group">
+              <label for="tipoIntervento">Di cosa hai bisogno?</label>
+              <select id="tipoIntervento" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="urgenza">Tempistica desiderata</label>
+              <select id="urgenza" class="form-control">
+                <option value="Urgente (entro oggi / domani)">Urgente (entro oggi / domani)</option>
+                <option value="Questa settimana">Entro questa settimana</option>
+                <option value="Preventivo per lavoro programmato">Preventivo per lavoro programmato</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="comuneCliente">Comune (Brescia e provincia)</label>
+              <input id="comuneCliente" type="text" class="form-control" placeholder="Es. Brescia, Rezzato, Rovato..." required />
+            </div>
+            <div class="form-group">
+              <label for="noteCliente">Breve descrizione (opzionale)</label>
+              <input id="noteCliente" type="text" class="form-control" placeholder="Es. perdita sotto lavello / salvavita che scatta" />
+            </div>
+            <button type="submit" id="quoteSubmitBtn" class="btn btn-primary" style="width:100%;">
+              Invia richiesta veloce
+            </button>
+            <div class="form-feedback" id="formFeedback"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Servizi -->
+    <section class="section" id="servizi">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Cosa facciamo</span>
+          <h2 id="serviziTitolo">Servizi principali</h2>
+          <p id="aziendaDescrizione"></p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Perché sceglierci -->
+    <section class="section section-alt" id="perche">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Il nostro metodo</span>
+          <h2>Un referente diretto sul territorio bresciano</h2>
+          <p>Nessun call center nazionale: parli direttamente con chi verrà ad eseguire il lavoro.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Contatto diretto e veloce</h3>
+            <p>Rispondiamo direttamente dalla nostra sede in zona <strong id="pillarCitta">Brescia</strong>, riducendo tempi di attesa e costi di uscita.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Preventivo chiaro prima di iniziare</h3>
+            <p>Valutiamo insieme il problema e concordiamo costi e tempi in modo trasparente, senza sorprese a fine intervento.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Materiali certificati e sicurezza</h3>
+            <p>Utilizziamo componenti affidabili di prima qualità per interventi duraturi e pienamente conformi alle normative vigenti.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Domande frequenti</span>
+          <h2>Risposte rapide prima di chiamare</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Contatti e Mappa -->
+    <section class="section section-alt" id="contatti">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Dove siamo</span>
+          <h2>Contatti e zona operativa</h2>
+          <p>Chiamaci per un sopralluogo o un preventivo gratuito.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="info-list">
+              <div class="info-row">
+                <div>
+                  <strong>Ragione Sociale</strong>
+                  <span id="contactNome"></span>
+                </div>
+              </div>
+              <div class="info-row">
+                <div>
+                  <strong>Indirizzo</strong>
+                  <span id="contactIndirizzo"></span>
+                </div>
+              </div>
+              <div class="info-row">
+                <div>
+                  <strong>Zona coperta</strong>
+                  <span id="contactZona"></span>
+                </div>
+              </div>
+              <div class="info-row">
+                <div>
+                  <strong>Telefono</strong>
+                  <a id="contactPhoneLink" href="tel:"></a>
+                </div>
+              </div>
+              <div class="info-row">
+                <div>
+                  <strong>Orari indicativi</strong>
+                  <span>Lun – Ven: 08:00 – 18:30 · Sab: su appuntamento</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="contactCallBtn" href="tel:" class="btn btn-primary" style="flex:1;">Chiama adesso</a>
+              <a id="contactWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1; display:none;">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe id="mapIframe" title="Mappa sede attività" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerNome" style="color:#fff;"></strong> — <span id="footerIndirizzo"></span>
+      </div>
+      <div>
+        Anteprima dimostrativa personalizzata · Brescia e provincia
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra fissa su smartphone -->
+  <div class="mobile-sticky-cta">
+    <a id="mobileCallBtn" href="tel:" class="btn btn-primary">Chiama</a>
+    <a id="mobileWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="display:none;">WhatsApp</a>
+  </div>
+
+  <script src="aziende.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
